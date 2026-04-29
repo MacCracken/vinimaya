@@ -1,0 +1,27 @@
+[package]
+name = "vinimaya"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "GPL-3.0-only"
+description = "Vinimaya — transaction layer for AGNOS"
+repository = "https://github.com/MacCracken/vinimaya"
+keywords = ["transaction", "transfer", "exchange", "agnos"]
+categories = ["data-structures"]
+
+[features]
+default = ["lite"]
+lite = []
+escrow = ["lite"]
+exchange = ["lite"]
+mint = ["lite"]
+full = ["escrow", "exchange", "mint"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+uuid = { version = "1.23", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+serde_json = "1.0"
